@@ -126,7 +126,7 @@ jobs:
   github-release:
     needs: [docker-build]
     if: ${{ needs.docker-build.result == 'success' }}
-    uses: netcracker/qubership-workflow-hub/.github/workflows/release-drafter.yml@396774180000abdb825cbf150b56cc59c6913db8 #v2.0.5
+    uses: netcracker/qubership-workflow-hub/.github/workflows/release-drafter.yml@cf536587a99a23b3614aa4db4bdbf13cf36059b6 #2.8.3
     with:
       version: ${{ needs.docker-build.outputs.tags }}
       publish: true
