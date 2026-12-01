@@ -57,11 +57,11 @@ To use a newer image, replace the tag with one from the
 
 The image is built by GitHub Actions and published to the GitHub Container Registry as
 `ghcr.io/netcracker/qubership-testing-platform-helm-hook-helper`. The build settings (the Dockerfile path, the build
-context, and the target platform) are in [.github/docker-build-config.json](.github/docker-build-config.json).
+context, and the target platform) are in [`.github/docker-build-config.json`](.github/docker-build-config.json).
 
 ### Development builds
 
-The [dev-mvn-docker-build](.github/workflows/dev-mvn-docker-build.yaml) workflow runs on every push to a branch other
+The [docker-build](.github/workflows/docker-build.yaml) workflow runs on every push to a branch other
 than a release, `prettier/*`, or `dependabot/*` branch, and on manual dispatch. It does not run when a push changes
 only `docs/**`, `README.md`, or `.github/**`.
 
@@ -70,7 +70,7 @@ branch.
 
 ### Releases
 
-The [maven-release-v2](.github/workflows/maven-release-v2.yaml) workflow, titled "Docker Image release", runs only on
+The [docker-build-release](.github/workflows/docker-build-release.yaml) workflow, titled "Docker Image release", runs only on
 manual dispatch. Start it from the Actions tab and select the `version-type` (`major`, `minor`, or `patch`). The
 workflow builds and publishes the image for the new version and then creates the GitHub release.
 
