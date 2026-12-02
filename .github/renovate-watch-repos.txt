@@ -1,0 +1,35 @@
+# Repositories that the "Red Renovate PRs" workflow checks, one owner/name per line.
+# Lines that start with # and empty lines are ignored.
+Netcracker/qubership-testing-platform-adapter-robot-library
+Netcracker/qubership-testing-platform-ai-packages
+Netcracker/qubership-testing-platform-auth-library
+Netcracker/qubership-testing-platform-bruno-runner
+Netcracker/qubership-testing-platform-common-auditing-library
+Netcracker/qubership-testing-platform-common-library
+Netcracker/qubership-testing-platform-common-scripts
+Netcracker/qubership-testing-platform-configuration-dataset-excel-library
+Netcracker/qubership-testing-platform-crypt-library
+Netcracker/qubership-testing-platform-datasets
+Netcracker/qubership-testing-platform-ddrs-runner
+Netcracker/qubership-testing-platform-diameter-transport-library
+Netcracker/qubership-testing-platform-environments
+Netcracker/qubership-testing-platform-export-import-library
+Netcracker/qubership-testing-platform-helm-hook-helper
+Netcracker/qubership-testing-platform-integration-library
+Netcracker/qubership-testing-platform-itf-core-library
+Netcracker/qubership-testing-platform-itf-executor
+Netcracker/qubership-testing-platform-itf-lite-backend
+Netcracker/qubership-testing-platform-itf-reporting
+Netcracker/qubership-testing-platform-itf-stubs
+Netcracker/qubership-testing-platform-itflite-script-engine
+Netcracker/qubership-testing-platform-macros-core-library
+Netcracker/qubership-testing-platform-mia
+Netcracker/qubership-testing-platform-multitenancy-library
+Netcracker/qubership-testing-platform-newman-runner
+Netcracker/qubership-testing-platform-playwright-runner
+Netcracker/qubership-testing-platform-processcomparator-library
+Netcracker/qubership-testing-platform-python-runner
+Netcracker/qubership-testing-platform-ram
+Netcracker/qubership-testing-platform-ss7-transport-library
+Netcracker/qubership-testing-platform-tdm
+Netcracker/qubership-testing-platform-tdm3

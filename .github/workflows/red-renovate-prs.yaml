@@ -1,0 +1,79 @@
+---
+name: Red Renovate PRs
+
+# Lists open Renovate pull requests that have a failing check in the repositories from
+# .github/renovate-watch-repos.txt, and keeps the result in one issue of this repository.
+# Requires the GH_ACCESS_TOKEN secret with read access to Pull requests, Commit statuses, Checks, and
+# Metadata on the listed repositories.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: red-renovate-prs
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: Renovate PRs with failing checks
+  ISSUE_ASSIGNEE: kagw95
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out the repository list
+        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        with:
+          persist-credentials: false
+
+      - name: Find Renovate PRs with failing checks
+        env:
+          GH_TOKEN: ${{ secrets.GH_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          : > red-prs.md
+          while read -r repo; do
+            gh pr list --repo "$repo" --author "app/renovate" --state open --limit 100 \
+              --json url,title,statusCheckRollup \
+              --jq '.[]
+                | select(any(.statusCheckRollup[]?;
+                    (.conclusion // .state) as $s
+                    | $s == "FAILURE" or $s == "ERROR" or $s == "TIMED_OUT" or $s == "STARTUP_FAILURE"))
+                | "- \(.url) \(.title)"' >> red-prs.md
+          done < <(grep -Ev '^[[:space:]]*(#|$)' .github/renovate-watch-repos.txt)
+          sort -o red-prs.md red-prs.md
+          echo "Found $(wc -l < red-prs.md) pull requests with failing checks."
+
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" \
+            --json number,title \
+            | jq -r --arg t "$ISSUE_TITLE" 'map(select(.title == $t)) | .[0].number // empty')
+
+          if [ -s red-prs.md ]; then
+            body=$(printf 'Open Renovate pull requests with a failing check:\n\n%s\n' "$(cat red-prs.md)")
+            if [ -z "$number" ]; then
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body "$body" \
+                --assignee "$ISSUE_ASSIGNEE"
+            else
+              old=$(gh issue view "$number" --repo "$GITHUB_REPOSITORY" --json body --jq .body | tr -d '\r')
+              if [ "$old" != "$body" ]; then
+                gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+                gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body "The list changed:"$'\n\n'"$body"
+              fi
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "No Renovate pull request has a failing check anymore."
+          fi
