@@ -85,7 +85,7 @@ runs:
   using: 'composite'
   steps:
     - name: Checkout repo
-      uses: actions/checkout@v6
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
         ref: '${{inputs.service_branch}}'
         repository: 'Netcracker/${{inputs.repository_name}}'
