@@ -3,6 +3,7 @@
   "extends": [
     "github>Netcracker/renovate-config:org-inherited-config",
     "github>Netcracker/renovate-config:automerge",
+    ":semanticCommits",
     ":semanticCommitTypeAll(chore)"
   ],
   "enabledManagers": [
