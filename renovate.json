@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>Netcracker/renovate-config:org-inherited-config",
-    "github>Netcracker/renovate-config:automerge"
+    "github>Netcracker/renovate-config:automerge",
+    ":semanticCommitTypeAll(chore)"
   ],
   "enabledManagers": [
     "github-actions"
