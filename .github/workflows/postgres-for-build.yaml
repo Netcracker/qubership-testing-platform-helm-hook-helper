@@ -22,7 +22,7 @@ jobs:
 
     services:
       postgres:
-        image: centos/postgresql-96-centos7:9.6
+        image: centos/postgresql-96-centos7:9.6@sha256:b681d78125361519180a6ac05242c296f8906c11eab7e207b5ca9a89b6344392
         ports:
           - 5432:5432
         env:
