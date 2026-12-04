@@ -22,9 +22,10 @@
         "github-actions"
       ],
       "matchUpdateTypes": [
-        "pin"
+        "pin", "pinDigest", "digest"
       ],
       "minimumReleaseAge": null,
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
       "automerge": true
     },
     {
